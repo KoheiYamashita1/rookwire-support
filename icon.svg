@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15181d"/>
+      <stop offset="1" stop-color="#0a0b0e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd271"/>
+      <stop offset="0.55" stop-color="#fab533"/>
+      <stop offset="1" stop-color="#e38f17"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- subtle network arcs behind -->
+  <g fill="none" stroke="#fab533" stroke-opacity="0.14" stroke-width="10">
+    <path d="M150 760 Q512 540 874 760"/>
+    <path d="M205 835 Q512 650 819 835"/>
+  </g>
+  <g fill="#fab533" fill-opacity="0.22">
+    <circle cx="150" cy="760" r="14"/><circle cx="874" cy="760" r="14"/>
+    <circle cx="512" cy="540" r="14"/>
+  </g>
+  <!-- Crow in flight, wings raised, facing left. Original geometric mark. -->
+  <g fill="url(#gold)">
+    <path d="M512 300
+             C 470 300 441 331 430 372
+             C 388 300 300 250 206 250
+             C 300 300 350 372 356 440
+             C 300 430 250 445 214 486
+             C 300 486 360 520 398 566
+             L 300 566
+             C 372 612 452 628 512 626
+             C 572 628 652 612 724 566
+             L 626 566
+             C 664 520 724 486 810 486
+             C 774 445 724 430 668 440
+             C 674 372 724 300 818 250
+             C 724 250 636 300 594 372
+             C 583 331 554 300 512 300 Z"/>
+    <!-- tail -->
+    <path d="M470 612 L512 760 L554 612 C532 626 492 626 470 612 Z"/>
+    <!-- head/beak pointing up-left -->
+    <path d="M430 372 C 410 356 380 352 356 360 C 378 372 396 388 408 408 C 416 394 422 382 430 372 Z"/>
+  </g>
+  <!-- eye -->
+  <circle cx="474" cy="398" r="15" fill="#15181d"/>
+</svg>
