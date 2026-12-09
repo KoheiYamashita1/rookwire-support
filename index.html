@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yatagarasu サポート</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><a href="./">Yatagarasu</a><nav><a href="free-ai.html">無料で使える AI</a><a href="#faq">よくある質問</a><a href="#privacy">プライバシー</a></nav></header>
+<h1>Yatagarasu サポート</h1>
+<p class="lead">Yatagarasu（ヤタガラス）は、ルータ・スイッチ・サーバーの確認や設定を、チャットで頼むと AI が SSH で代わりに行う iPhone / iPad アプリです。</p>
+
+<div class="card"><h2>はじめに</h2>
+<ol>
+<li>アプリを開くと、チャットに案内が出ます。</li>
+<li>AI を用意します。おすすめは <a href="free-ai.html#gemini">Gemini の無料枠</a>です。ほかの無料 AI は <a href="free-ai.html">こちら</a>。</li>
+<li>機器を登録します（1 台ずつ、または JSON / YAML の機器一覧をインポート）。</li>
+<li>ダッシュボードで全台の Ping / SSH / HTTPS をまとめて確認できます。</li>
+</ol></div>
+
+<h2 id="import">機器一覧のインポート形式</h2>
+<p>JSON か YAML で書きます。各機器の項目は <code>name</code> <code>address</code> <code>port</code> <code>username</code> <code>vendor</code> <code>group</code>。<code>address</code> 以外は省略できます。</p>
+<div class="card"><pre><code>devices:
+  - name: 本社コアSW
+    address: 10.0.0.1
+    port: 22
+    username: admin
+    vendor: cisco      # cisco / nxos / fortigate / paloalto / juniper / linux / other
+    group: 本社</code></pre></div>
+<p>サンプルをダウンロードして、自分の機器に書き換えて使えます。アプリの機器一覧の右上の ⬇︎ ボタンから取り込みます。</p>
+<p><a href="devices.yaml" download>サンプル（YAML）をダウンロード</a> ・ <a href="devices.json" download>サンプル（JSON）をダウンロード</a></p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="card"><b>API キーは Yatagarasu から提供されますか？</b><p>いいえ。AI を使うときは、ご自分で各社のキーを取得してアプリに入れてください。無料枠のある AI の取り方を <a href="free-ai.html">こちら</a>にまとめています。</p></div>
+<div class="card"><b>キーなしでも使えますか？</b><p>端末内の AI（Apple Intelligence）で使えます。ただし設定変更などの難しい作業は苦手です。</p></div>
+<div class="card"><b>パスワードはどこに保存されますか？</b><p>保存を選んだときだけ、端末のキーチェーンに保存します。外部には送りません。</p></div>
+
+<h2 id="privacy">プライバシー</h2>
+<div class="card"><p>Yatagarasu は利用者の情報を収集しません。クラウドの AI を選んだ場合に限り、AI に頼んだ内容（コマンドの結果など）が、選んだ AI の会社のサーバーに送られます。送る前に必ず確認画面を出します。IP アドレスを伏せて送る設定もあります。無料枠の AI は、送った内容をサービス改善に使うことがあります。</p></div>
+
+<h2 id="contact">お問い合わせ</h2>
+<div class="card"><p>不具合やご要望は、TestFlight のフィードバック、または App Store のサポート欄からお送りください。</p></div>
+</div></body></html>
