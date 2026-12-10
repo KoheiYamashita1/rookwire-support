@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rookwire Support</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
-<header><a href="./">Rookwire</a><nav><a href="free-ai.html">Free AI</a><a href="#batch">Batch run</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a href="../" lang="ja" hreflang="ja">日本語</a></nav></header>
+<header><a href="./">Rookwire</a><nav><a href="free-ai.html">Free AI</a><a href="#batch">Batch run</a><a href="#share">Show results to AI</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a href="../" lang="ja" hreflang="ja">日本語</a></nav></header>
 <h1>Rookwire Support</h1>
 <p class="lead">Rookwire is an iPhone / iPad app that checks and configures your routers, switches and servers. Ask in chat, and the AI does the work over SSH for you.</p>
 
@@ -45,8 +45,14 @@ show logging</code></pre>
 </ol>
 <p>If the device isn’t connected, the app connects and uses the saved password. To stop partway, tap “Stop”. The running command is interrupted with Ctrl-C, and the remaining lines are skipped.</p></div>
 <div class="card"><h3>3. View and share the result</h3>
-<p>When it finishes, a result card appears in the chat. “Open” shows the full output, and “Share” sends it by email or to another app. “Ask AI” has the AI read the result and point out anything worth checking.</p>
+<p>When it finishes, a result card appears in the chat. “Open” shows the full output, and “Share” sends it by email or to another app. “Ask AI” has the AI read the result and point out anything worth checking (only when <a href="#share">Show results to AI</a> is on).</p>
 <p>Results are also kept under “Batch results” in the Files tab, named “date_time_device_一括.log”. Passwords are masked in saved results.</p></div>
+
+<h2 id="share">Show results to AI (off by default)</h2>
+<div class="card"><p>Some sites don’t allow command output to be sent to an outside AI. So by default, the app never gives the AI any results.</p>
+<ul><li><strong>Off (default)</strong>: the AI gets only the device list (name, address, type) and whether a connection worked. Command output, file contents and ping results are never sent. The AI works out the commands from your request, sends them, and then tells you which commands it sent and what to check in the output. You see the output in the terminal.</li>
+<li><strong>On</strong>: the AI reads the results and suggests likely causes and next steps.</li></ul>
+<p>Switch it under the chat input, or in Settings → “Show results to AI”. If you turn it off partway, earlier results are no longer sent to the AI either. While it’s off, the “Ask AI” and “Send to AI” buttons are hidden.</p></div>
 
 <h2 id="faq">FAQ</h2>
 <div class="card"><b>Does Rookwire provide an API key?</b><p>No. To use a cloud AI, get a key from the provider yourself and enter it in the app. See <a href="free-ai.html">how to get keys for AI services with a free tier</a>.</p></div>
@@ -55,7 +61,7 @@ show logging</code></pre>
 <div class="card"><b>Where are passwords stored?</b><p>Only when you choose to save one, in the device’s Keychain. It is never sent anywhere.</p></div>
 
 <h2 id="privacy">Privacy</h2>
-<div class="card"><p>Rookwire does not collect any user data. Only when you choose a cloud AI is what you ask it (such as command output) sent to that AI provider’s servers. The app always shows a confirmation screen before sending, and there is a setting to mask IP addresses. Free-tier AI services may use what you send to improve their service.</p></div>
+<div class="card"><p>Rookwire does not collect any user data. Only when you choose a cloud AI is what you ask it (such as command output) sent to that AI provider’s servers. The app always shows a confirmation screen before sending. While “Show results to AI” is off (the default), command output is not sent at all, and there is a setting to mask IP addresses. Free-tier AI services may use what you send to improve their service.</p></div>
 
 <h2 id="contact">Contact</h2>
 <div class="card"><p>Please send bug reports and requests through TestFlight feedback or the support link on the App Store.</p></div>

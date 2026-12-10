@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rookwire サポート</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header><a href="./">Rookwire</a><nav><a href="free-ai.html">無料で使える AI</a><a href="#batch">一括実行</a><a href="#faq">よくある質問</a><a href="#privacy">プライバシー</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>
+<header><a href="./">Rookwire</a><nav><a href="free-ai.html">無料で使える AI</a><a href="#batch">一括実行</a><a href="#share">AI に結果を見せる</a><a href="#faq">よくある質問</a><a href="#privacy">プライバシー</a><a href="en/" lang="en" hreflang="en">English</a></nav></header>
 <h1>Rookwire サポート</h1>
 <p class="lead">Rookwire（ルークワイヤ）は、ルータ・スイッチ・サーバーの確認や設定を、チャットで頼むと AI が SSH で代わりに行う iPhone / iPad アプリです。</p>
 
@@ -45,8 +45,14 @@ show logging</code></pre>
 </ol>
 <p>接続していなければ自動で接続し、保存したパスワードを使います。途中で止めたいときは「停止」を押してください（実行中のコマンドも Ctrl-C で止め、残りの行は実行しません）。</p></div>
 <div class="card"><h3>3. 結果を見る・送る</h3>
-<p>終わるとチャットに結果カードが出ます。「開く」で全文を表示、「共有」でメールやほかのアプリに送れます。「AI に見てもらう」を押すと、結果を AI が読んで気になる点を教えてくれます。</p>
+<p>終わるとチャットに結果カードが出ます。「開く」で全文を表示、「共有」でメールやほかのアプリに送れます。「AI に見てもらう」を押すと、結果を AI が読んで気になる点を教えてくれます（<a href="#share">AI に結果を見せる</a>がオンのときだけ）。</p>
 <p>結果は「ファイル」タブの「一括の結果」にも残ります。ファイル名は「日付_時刻_機器名_一括.log」です。パスワードなどは伏せて保存します。</p></div>
+
+<h2 id="share">AI に結果を見せる（最初はオフ）</h2>
+<div class="card"><p>コマンドの表示結果を外部の AI に出せない現場のために、最初の設定では AI に結果を一切渡しません。</p>
+<ul><li><strong>オフ（最初の設定）</strong>：AI に渡すのは、機器の一覧（名前・アドレス・種類）と「接続できたかどうか」だけです。コマンドの結果・ファイルの中身・ping などの結果は渡しません。AI は依頼から必要なコマンドを考えて送り、最後に「送ったコマンド」と「出力で確かめる点」を返します。結果はターミナルで見られます。</li>
+<li><strong>オン</strong>：AI が結果を読んで、原因の候補や次の対応を返します。</li></ul>
+<p>切り替えは、チャットの入力欄の下か、設定 → 「AI に結果を見せる」で行います。途中でオフにすると、それまでの結果もその後は AI に渡しません。オフのあいだは「AI に見てもらう」「AI に渡す」のボタンを出しません。</p></div>
 
 <h2 id="faq">よくある質問</h2>
 <div class="card"><b>API キーは Rookwire から提供されますか？</b><p>いいえ。AI を使うときは、ご自分で各社のキーを取得してアプリに入れてください。無料枠のある AI の取り方を <a href="free-ai.html">こちら</a>にまとめています。</p></div>
@@ -55,7 +61,7 @@ show logging</code></pre>
 <div class="card"><b>パスワードはどこに保存されますか？</b><p>保存を選んだときだけ、端末のキーチェーンに保存します。外部には送りません。</p></div>
 
 <h2 id="privacy">プライバシー</h2>
-<div class="card"><p>Rookwire は利用者の情報を収集しません。クラウドの AI を選んだ場合に限り、AI に頼んだ内容（コマンドの結果など）が、選んだ AI の会社のサーバーに送られます。送る前に必ず確認画面を出します。IP アドレスを伏せて送る設定もあります。無料枠の AI は、送った内容をサービス改善に使うことがあります。</p></div>
+<div class="card"><p>Rookwire は利用者の情報を収集しません。クラウドの AI を選んだ場合に限り、AI に頼んだ内容（コマンドの結果など）が、選んだ AI の会社のサーバーに送られます。送る前に必ず確認画面を出します。「AI に結果を見せる」がオフ（最初の設定）のあいだは、コマンドの結果は AI に送りません。IP アドレスを伏せて送る設定もあります。無料枠の AI は、送った内容をサービス改善に使うことがあります。</p></div>
 
 <h2 id="contact">お問い合わせ</h2>
 <div class="card"><p>不具合やご要望は、TestFlight のフィードバック、または App Store のサポート欄からお送りください。</p></div>
