@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rookwire Support</title><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><a href="./">Rookwire</a><nav><a href="free-ai.html">Free AI</a><a href="#batch">Batch run</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a href="../" lang="ja" hreflang="ja">日本語</a></nav></header>
+<h1>Rookwire Support</h1>
+<p class="lead">Rookwire is an iPhone / iPad app that checks and configures your routers, switches and servers. Ask in chat, and the AI does the work over SSH for you.</p>
+
+<div class="card"><h2>Getting started</h2>
+<ol>
+<li>Open the app. A guide appears in the chat.</li>
+<li>Set up an AI. We recommend <a href="free-ai.html#gemini">Gemini's free tier</a>. See <a href="free-ai.html">other free AI services</a>.</li>
+<li>Add your devices, one at a time or by importing a JSON / YAML device list. Tap a device to open its edit page, where you can also connect and save its password.</li>
+<li>The Dashboard checks Ping / SSH / HTTPS on all devices at once.</li>
+<li>To send the same commands every time, use <a href="#batch">Batch run</a>.</li>
+</ol></div>
+
+<h2 id="import">Device list import format</h2>
+<p>Write it in JSON or YAML. Each device has the fields <code>name</code> <code>address</code> <code>port</code> <code>username</code> <code>vendor</code> <code>group</code>. Only <code>address</code> is required.</p>
+<div class="card"><pre><code>devices:
+  - name: HQ core switch
+    address: 10.0.0.1
+    port: 22
+    username: admin
+    vendor: cisco      # cisco / nxos / fortigate / paloalto / juniper / linux / other
+    group: HQ</code></pre></div>
+<p>Download a sample and edit it for your own devices. Import it with the ⬇︎ button at the top right of the device list in the app.</p>
+<p><a href="../devices.yaml" download>Download sample (YAML)</a> · <a href="../devices.json" download>Download sample (JSON)</a></p>
+
+<h2 id="batch">Batch run (send a fixed set of commands)</h2>
+<p>Use this when you send the same commands in the same order every time, such as for routine checks. You run it from the chat, one device at a time.</p>
+<div class="card"><h3>1. Make a batch command file</h3>
+<ol>
+<li>In the Files tab, open the menu at the top right and choose “New batch commands”.</li>
+<li>Write one command per line and save. Blank lines and lines starting with <code>#</code> are skipped.</li>
+</ol>
+<pre><code># Routine check
+show version
+show ip interface brief
+show logging</code></pre>
+<p>To use a text file you made on a computer, choose “Import batch commands”. To export a file, use the Share button (a square with an up arrow) to send it by email or to another app.</p></div>
+<div class="card"><h3>2. Run it from the chat</h3>
+<ol>
+<li>Tap the “Batch run” button next to the chat input.</li>
+<li>Pick a device and tap “Run (file name)”. To use a different file, choose it from “Run another file”. Each device remembers its file, so it’s ready next time.</li>
+<li>Check the commands on the confirmation card, then tap “Run”. Commands that change settings or are otherwise risky are highlighted.</li>
+</ol>
+<p>If the device isn’t connected, the app connects and uses the saved password. To stop partway, tap “Stop”. It stops after the current command finishes.</p></div>
+<div class="card"><h3>3. View and share the result</h3>
+<p>When it finishes, a result card appears in the chat. “Open” shows the full output, and “Share” sends it by email or to another app. “Ask AI” has the AI read the result and point out anything worth checking.</p>
+<p>Results are also kept under “Batch results” in the Files tab, named “date_time_device_一括.log”. Passwords are masked in saved results.</p></div>
+
+<h2 id="faq">FAQ</h2>
+<div class="card"><b>Does Rookwire provide an API key?</b><p>No. To use a cloud AI, get a key from the provider yourself and enter it in the app. See <a href="free-ai.html">how to get keys for AI services with a free tier</a>.</p></div>
+<div class="card"><b>Can I use it without a key?</b><p>Yes, with the on-device AI (Apple Intelligence). It struggles with harder work such as configuration changes.</p></div>
+<div class="card"><b>What if a password prompt appears during a batch run?</b><p>The app answers once with the saved password. If asked again, it stops there rather than repeat a wrong password.</p></div>
+<div class="card"><b>Where are passwords stored?</b><p>Only when you choose to save one, in the device’s Keychain. It is never sent anywhere.</p></div>
+
+<h2 id="privacy">Privacy</h2>
+<div class="card"><p>Rookwire does not collect any user data. Only when you choose a cloud AI is what you ask it (such as command output) sent to that AI provider’s servers. The app always shows a confirmation screen before sending, and there is a setting to mask IP addresses. Free-tier AI services may use what you send to improve their service.</p></div>
+
+<h2 id="contact">Contact</h2>
+<div class="card"><p>Please send bug reports and requests through TestFlight feedback or the support link on the App Store.</p></div>
+</div></body></html>
