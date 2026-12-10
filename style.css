@@ -22,3 +22,6 @@ ol{padding-left:22px}
 .note{color:var(--mute);font-size:14px}
 .toc{columns:2;gap:24px;padding-left:20px}
 @media(max-width:600px){.toc{columns:1}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+.card h3{font-size:17px;margin:0 0 6px}
+pre{overflow-x:auto;margin:10px 0}
+pre code{display:block;padding:10px 12px}

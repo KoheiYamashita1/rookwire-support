@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rookwire サポート</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
-<header><a href="./">Rookwire</a><nav><a href="free-ai.html">無料で使える AI</a><a href="#faq">よくある質問</a><a href="#privacy">プライバシー</a></nav></header>
+<header><a href="./">Rookwire</a><nav><a href="free-ai.html">無料で使える AI</a><a href="#batch">一括実行</a><a href="#faq">よくある質問</a><a href="#privacy">プライバシー</a></nav></header>
 <h1>Rookwire サポート</h1>
 <p class="lead">Rookwire（ルークワイヤ）は、ルータ・スイッチ・サーバーの確認や設定を、チャットで頼むと AI が SSH で代わりに行う iPhone / iPad アプリです。</p>
 
@@ -8,8 +8,9 @@
 <ol>
 <li>アプリを開くと、チャットに案内が出ます。</li>
 <li>AI を用意します。おすすめは <a href="free-ai.html#gemini">Gemini の無料枠</a>です。ほかの無料 AI は <a href="free-ai.html">こちら</a>。</li>
-<li>機器を登録します（1 台ずつ、または JSON / YAML の機器一覧をインポート）。</li>
+<li>機器を登録します（1 台ずつ、または JSON / YAML の機器一覧をインポート）。登録した機器をタップすると編集画面が開き、そこから接続やパスワードの保存もできます。</li>
 <li>ダッシュボードで全台の Ping / SSH / HTTPS をまとめて確認できます。</li>
+<li>決まったコマンドを毎回流すなら、<a href="#batch">一括実行</a>が便利です。</li>
 </ol></div>
 
 <h2 id="import">機器一覧のインポート形式</h2>
@@ -24,9 +25,33 @@
 <p>サンプルをダウンロードして、自分の機器に書き換えて使えます。アプリの機器一覧の右上の ⬇︎ ボタンから取り込みます。</p>
 <p><a href="devices.yaml" download>サンプル（YAML）をダウンロード</a> ・ <a href="devices.json" download>サンプル（JSON）をダウンロード</a></p>
 
+<h2 id="batch">一括実行（決まったコマンドをまとめて流す）</h2>
+<p>定期点検のように、毎回同じコマンドを順番に流したいときに使います。1 台ずつ、チャットの中から実行します。</p>
+<div class="card"><h3>1. 一括コマンドのファイルを作る</h3>
+<ol>
+<li>「ファイル」タブの右上のメニューから「一括コマンドを新規作成」を選びます。</li>
+<li>コマンドを 1 行に 1 つずつ書いて保存します。空の行と <code>#</code> で始まる行は飛ばします。</li>
+</ol>
+<pre><code># 定期点検
+show version
+show ip interface brief
+show logging</code></pre>
+<p>パソコンで作ったテキストファイルは「一括コマンドを取り込む」で読み込めます。作ったファイルは共有ボタン（四角に上矢印）で、メールなどに送って書き出せます。</p></div>
+<div class="card"><h3>2. チャットから実行する</h3>
+<ol>
+<li>チャットの入力欄の横にある「一括実行」ボタンを押します。</li>
+<li>機器を選び、「（ファイル名）で実行」を押します。別のファイルを使うときは「ほかのファイルで実行」から選びます。選んだファイルは機器ごとに覚えるので、次からは同じファイルがすぐ選べます。</li>
+<li>確認カードで送るコマンドを見てから「実行する」を押します。設定を変えるような危険なコマンドが含まれているときは、目立つように表示します。</li>
+</ol>
+<p>接続していなければ自動で接続し、保存したパスワードを使います。途中で止めたいときは「停止」を押してください（実行中のコマンドが終わってから止まります）。</p></div>
+<div class="card"><h3>3. 結果を見る・送る</h3>
+<p>終わるとチャットに結果カードが出ます。「開く」で全文を表示、「共有」でメールやほかのアプリに送れます。「AI に見てもらう」を押すと、結果を AI が読んで気になる点を教えてくれます。</p>
+<p>結果は「ファイル」タブの「一括の結果」にも残ります。ファイル名は「日付_時刻_機器名_一括.log」です。パスワードなどは伏せて保存します。</p></div>
+
 <h2 id="faq">よくある質問</h2>
 <div class="card"><b>API キーは Rookwire から提供されますか？</b><p>いいえ。AI を使うときは、ご自分で各社のキーを取得してアプリに入れてください。無料枠のある AI の取り方を <a href="free-ai.html">こちら</a>にまとめています。</p></div>
 <div class="card"><b>キーなしでも使えますか？</b><p>端末内の AI（Apple Intelligence）で使えます。ただし設定変更などの難しい作業は苦手です。</p></div>
+<div class="card"><b>一括実行の途中でパスワードを聞かれたら？</b><p>保存したパスワードで 1 回だけ自動で答えます。もう一度聞かれたときは、間違いを繰り返さないよう、そこで止めます。</p></div>
 <div class="card"><b>パスワードはどこに保存されますか？</b><p>保存を選んだときだけ、端末のキーチェーンに保存します。外部には送りません。</p></div>
 
 <h2 id="privacy">プライバシー</h2>
