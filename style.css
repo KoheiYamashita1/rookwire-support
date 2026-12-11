@@ -25,3 +25,11 @@ ol{padding-left:22px}
 .card h3{font-size:17px;margin:0 0 6px}
 pre{overflow-x:auto;margin:10px 0}
 pre code{display:block;padding:10px 12px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand img{border-radius:8px}
+.cta{display:inline-block;background:var(--accent);color:#111;font-weight:700;text-decoration:none;border-radius:99px;padding:10px 22px}
+.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:12px 0}
+.videos figure{margin:0}
+.videos video{width:100%;aspect-ratio:9/16;border-radius:12px;border:1px solid var(--line);background:#000;display:block}
+.videos figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.videos{grid-template-columns:repeat(2,1fr)}}
